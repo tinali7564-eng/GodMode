@@ -1,0 +1,6 @@
+apiVersion: v2
+name: ideology-audit
+description: A minimal Helm chart for the Ideology Audit MVP
+type: application
+version: 0.1.0
+appVersion: "0.1.0"

@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+    branches: [ main, tinali7564-eng-animated-winner ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    services: {}
+
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.11'
+      - name: Build backend image
+        uses: docker/build-push-action@v5
+        with:
+          context: ./backend
+          file: ./backend/Dockerfile
+          push: true
+          tags: ${{ github.repository_owner }}/ideology-audit-backend:latest
+      - name: Build ml image
+        uses: docker/build-push-action@v5
+        with:
+          context: ./backend/ml_service
+          file: ./backend/ml_service/Dockerfile
+          push: true
+          tags: ${{ github.repository_owner }}/ideology-audit-ml:latest
+      - name: Upload workflow artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-info
+          path: |
+            backend/Dockerfile
+            backend/ml_service/Dockerfile

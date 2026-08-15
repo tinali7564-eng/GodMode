@@ -1,0 +1,54 @@
+# Production example values for Helm deployment
+replicaCount: 3
+
+image:
+  backend:
+    repository: ghcr.io/<OWNER>/ideology-audit-backend
+    tag: "v0.1.0"
+    pullPolicy: IfNotPresent
+  ml:
+    repository: ghcr.io/<OWNER>/ideology-audit-ml
+    tag: "v0.1.0"
+    pullPolicy: IfNotPresent
+
+# Use an imagePullSecret that has credentials for ghcr.io
+imagePullSecrets:
+  - name: ghcr-registry-secret
+
+service:
+  type: ClusterIP
+  port: 80
+
+ingress:
+  enabled: true
+  host: audit.example.com
+  tls:
+    enabled: true
+    secretName: audit-tls
+
+# Environment: prefer pulling sensitive values from Kubernetes Secrets
+# Create a secret 'audit-app-secrets' with keys like RULE_KEYWORDS, OIDC_CLIENT_ID, OIDC_CLIENT_SECRET
+envFromSecret: "audit-app-secrets"
+
+# Resources — tune for your cluster
+resources:
+  requests:
+    cpu: "250m"
+    memory: "256Mi"
+  limits:
+    cpu: "1000m"
+    memory: "1Gi"
+
+# Node scheduling hints
+nodeSelector: {}
+
+tolerations: []
+
+affinity: {}
+
+# Horizontal Pod Autoscaler example (optional)
+hpa:
+  enabled: true
+  minReplicas: 3
+  maxReplicas: 10
+  targetCPUUtilizationPercentage: 60
