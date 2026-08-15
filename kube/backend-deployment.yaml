@@ -1,0 +1,29 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ideology-audit-backend
+  namespace: ideology-audit
+  labels:
+    app: ideology-audit
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: ideology-audit
+      component: backend
+  template:
+    metadata:
+      labels:
+        app: ideology-audit
+        component: backend
+    spec:
+      imagePullSecrets:
+        - name: ghcr-registry-secret
+      containers:
+        - name: backend
+          image: ghcr.io/<OWNER>/ideology-audit-backend:latest
+          ports:
+            - containerPort: 8080
+          env:
+            - name: RULE_KEYWORDS
+              value: "forbidden,banned"

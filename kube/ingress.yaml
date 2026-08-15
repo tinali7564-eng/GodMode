@@ -1,0 +1,25 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: ideology-audit-ingress
+  namespace: ideology-audit
+  annotations:
+    kubernetes.io/ingress.class: "nginx"
+    nginx.ingress.kubernetes.io/backend-protocol: "HTTP"
+spec:
+  rules:
+    - host: audit.example.com  # replace with your host
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: ideology-audit-svc
+                port:
+                  number: 80
+  # TLS example:
+  # tls:
+  # - hosts:
+  #   - audit.example.com
+  #   secretName: audit-tls

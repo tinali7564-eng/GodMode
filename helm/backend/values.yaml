@@ -1,0 +1,40 @@
+replicaCount: 2
+
+image:
+  backend:
+    repository: ghcr.io/<OWNER>/ideology-audit-backend
+    tag: "latest"
+    pullPolicy: IfNotPresent
+  ml:
+    repository: ghcr.io/<OWNER>/ideology-audit-ml
+    tag: "latest"
+    pullPolicy: IfNotPresent
+
+# If your registry requires auth, create a kubernetes imagePullSecret and set it here
+imagePullSecrets:
+  - name: ghcr-registry-secret
+
+service:
+  type: ClusterIP
+  port: 80
+
+# Ingress configuration (optional)
+ingress:
+  enabled: false
+  host: audit.example.com
+  tls:
+    enabled: false
+    secretName: audit-tls
+
+# Environment variables for the backend container
+extraEnv:
+  - name: RULE_KEYWORDS
+    value: "forbidden,banned"
+
+resources: {}
+
+nodeSelector: {}
+
+tolerations: []
+
+affinity: {}
